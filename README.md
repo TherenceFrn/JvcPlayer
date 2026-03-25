@@ -1,6 +1,6 @@
 # JvcPlayer
 Lecteur de vidéo intégré pour les forums jeuxvideo.com.
-Prend en charge : Youtube, Youtube Short, Streamable, Webmshare, Twitter, Tiktok, Vocaroo et IssouTV.
+Prend en charge : Youtube, Youtube Short, Streamable, Webmshare, Twitter, Tiktok, Vocaroo, IssouTV et Twitch Clips.
 
 Ce script a entièrement été fait grâce à ~~ChatGTP~~ Claude Sonnet 4.6.
 

@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         JvcPlayer
 // @namespace    https://github.com/monkheyonepiece/JvcPlayer
-// @version      2.0.0
-// @description  Intégration de vidéos YouTube, Streamable, WebmShare, Twitter/X, Tiktok, Vocaroo, IssouTV sur jeuxvideo.com
+// @version      2.1.0
+// @description  Intégration de vidéos YouTube, Streamable, WebmShare, Twitter/X, Tiktok, Vocaroo, IssouTV, Twitch Clips sur jeuxvideo.com
 // @author       monkheyonepiece
 // @match        https://www.jeuxvideo.com/forums/*
 // @match        https://www.jeuxvideo.com/messages-prives/*
@@ -23,6 +23,7 @@
         tiktok:     true,
         vocaroo:    true,
         issoutv:    true,
+        twitch:     true,
     };
 
     // =========================================================
@@ -239,6 +240,29 @@
                 }, { once: true });
 
                 swap(link, video);
+            },
+        },
+
+        // ----- Twitch Clips ----------------------------------------------
+        // Twitch exige le paramètre parent= égal au domaine hôte.
+        // Deux formats d'URL :
+        //   https://clips.twitch.tv/{clipId}
+        //   https://www.twitch.tv/{channel}/clip/{clipId}
+        twitch: {
+            selector: 'a[href*="clips.twitch.tv/"], a[href*="twitch.tv/"][href*="/clip/"]',
+            process(link) {
+                if (inSignature(link)) return;
+                const href = link.href;
+                const clipId =
+                    match1(href, /clips\.twitch\.tv\/([^/?]+)/) ||
+                    match1(href, /twitch\.tv\/[^/]+\/clip\/([^/?]+)/);
+                if (!clipId) return;
+
+                const iframe = makeIframe(
+                    `https://clips.twitch.tv/embed?clip=${clipId}&parent=www.jeuxvideo.com`,
+                    '560', '315'
+                );
+                swap(link, iframe);
             },
         },
     };
